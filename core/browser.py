@@ -10,10 +10,9 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.ui import WebDriverWait
 
 from core.config import load_config
+from core.paths import DRIVERS_DIR
 
 logger = logging.getLogger(__name__)
-
-DRIVERS_DIR = Path(__file__).resolve().parent.parent / "drivers"
 
 FIREFOX_PATHS = (
     r"C:\Program Files\Mozilla Firefox\firefox.exe",

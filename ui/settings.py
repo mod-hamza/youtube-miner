@@ -9,7 +9,7 @@ from ui.toast import show_toast
 
 
 def settings_page() -> None:
-    """Page: edit browser and driver settings saved in config.json."""
+    """Page: edit browser and driver settings saved in data/config.json."""
     st.title("Settings")
 
     config = load_config()

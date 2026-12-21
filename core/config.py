@@ -1,10 +1,9 @@
-"""Load and save the user's settings in ``config.json``."""
+"""Load and save the user's settings in ``data/config.json``."""
 
 import json
-from pathlib import Path
 from typing import Any
 
-CONFIG_FILE = Path("config.json")
+from core.paths import CONFIG_FILE
 
 DEFAULTS: dict[str, Any] = {
     "browser_type": "Firefox",
@@ -38,6 +37,7 @@ def load_config() -> dict[str, Any]:
 
 
 def save_config(config: dict[str, Any]) -> None:
-    """Write ``config`` to ``config.json``."""
+    """Write ``config`` to ``data/config.json``."""
+    CONFIG_FILE.parent.mkdir(exist_ok=True)
     with CONFIG_FILE.open("w", encoding="utf-8") as f:
         json.dump(config, f, indent=4)

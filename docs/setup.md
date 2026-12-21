@@ -34,11 +34,11 @@ Set a Firefox or Brave profile path in Settings to reuse an existing profile. Cl
 
 ## Files the app writes
 
-- `config.json`: your settings, created by the Settings page.
-- `output/`: CSV and Excel results.
-- `logs/`: one log file per run. Empty files and files older than 7 days are deleted on the next run.
+Everything goes into `data/` in the project folder, which git ignores. It stays small: results are a few hundred KB each and logs are cleaned up.
 
-All three are git-ignored (`output` and `*.log` through the existing rules).
+- `data/config.json`: your settings, created by the Settings page.
+- `data/output/`: CSV and Excel results.
+- `data/logs/`: one log file per run. Empty files and files older than 7 days are deleted on the next run.
 
 ## Development
 

@@ -1,6 +1,6 @@
 # Configuration
 
-The app reads no environment variables. All settings live in `config.json` in the working directory. The Settings page writes it. If the file is missing, the defaults from `core/config.py` apply.
+The app reads no environment variables. All settings live in `data/config.json`. The Settings page writes it. If the file is missing, the defaults from `core/config.py` apply.
 
 | Key | Meaning |
 | --- | --- |

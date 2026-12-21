@@ -1,6 +1,6 @@
 # Usage
 
-Run the app, pick a page in the sidebar, enter input, press the start button. Progress and logs show on the page. When the job ends, download the file or find it in `output/`.
+Run the app, pick a page in the sidebar, enter input, press the start button. Progress and logs show on the page. When the job ends, download the file or find it in `data/output/`.
 
 ## Niche to Title Finder
 

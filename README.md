@@ -19,7 +19,7 @@ The app opens at http://localhost:8501. Open the Settings page first if the brow
 - Channel Scraper: lists "How to" videos from one channel that pass a minimum view count and age limit.
 - Keyword Analyzer: searches YouTube for each keyword or title and tags it by competition. See [docs/usage.md](docs/usage.md).
 
-Results download as CSV or Excel. Files are also written to `output/`.
+Results download as CSV or Excel. Files are also written to `data/output/`.
 
 ## Stack
 

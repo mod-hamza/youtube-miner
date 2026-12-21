@@ -1,10 +1,12 @@
-"""Per-run log files in ``logs/``."""
+"""Per-run log files in ``data/logs/``."""
 
 import logging
 import os
 import time
 from datetime import datetime
 from pathlib import Path
+
+from core.paths import LOG_DIR
 
 
 def cleanup_old_logs(log_dir: Path, retention_days: int = 7) -> None:
@@ -29,8 +31,8 @@ def setup_logger(logger_name: str, log_base_name: str) -> logging.Logger:
     Creates a new log file with timestamp on each call.
     Cleans up old logs.
     """
-    log_dir = Path("logs")
-    log_dir.mkdir(exist_ok=True)
+    log_dir = LOG_DIR
+    log_dir.mkdir(parents=True, exist_ok=True)
 
     cleanup_old_logs(log_dir)
 

@@ -15,11 +15,11 @@ from typing import Any
 import pandas as pd
 
 from core.browser import BrowserScraper
+from core.paths import OUTPUT_DIR
 from tools.channel_scraper.channel_scraper import ChannelScraper
 from tools.keyword_analyzer.keyword_analyzer import KeywordAnalyzer
 from tools.niche_title_finder.niche_title_scraper import YouTubeNicheTitleScraper
 
-OUTPUT_DIR = Path("output")
 MAX_LOG_LINES = 100
 
 KEYWORD_COLUMNS = [
@@ -37,8 +37,8 @@ KEYWORD_COLUMNS = [
 
 
 def _output_path(prefix: str, extension: str) -> Path:
-    """Return a timestamped path inside ``output/``, creating the folder."""
-    OUTPUT_DIR.mkdir(exist_ok=True)
+    """Return a timestamped path inside ``data/output/``, creating the folder."""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d_%H%M%S")
     return OUTPUT_DIR / f"{prefix}_{stamp}.{extension}"
 
