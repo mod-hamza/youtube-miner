@@ -5,6 +5,7 @@ import time
 import streamlit as st
 
 from core.config import load_config, save_config
+from ui.toast import show_toast
 
 
 def settings_page() -> None:
@@ -106,34 +107,4 @@ def settings_page() -> None:
             )
             save_config(current_config)
 
-            timestamp = int(time.time() * 1000)
-            st.markdown(
-                f"""
-                <style>
-                    @keyframes fadeOut{timestamp} {{
-                        0% {{ opacity: 1; }}
-                        90% {{ opacity: 1; }}
-                        100% {{ opacity: 0; display: none; }}
-                    }}
-                    .custom-toast-{timestamp} {{
-                        position: fixed;
-                        top: 4rem;
-                        right: 1rem;
-                        background-color: #173928;
-                        color: #5ce488;
-                        padding: 1rem 1.5rem;
-                        border: none;
-                        margin: 5px;
-                        border-radius: 8px;
-                        z-index: 999999;
-                        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                        font-family: "Source Sans Pro", sans-serif;
-                        animation: fadeOut{timestamp} 3s ease-in-out forwards;
-                    }}
-                </style>
-                <div class="custom-toast-{timestamp}">
-                    Settings saved successfully!
-                </div>
-            """,
-                unsafe_allow_html=True,
-            )
+            show_toast("Settings saved successfully!")

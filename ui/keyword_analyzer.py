@@ -5,6 +5,8 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+from ui.toast import show_toast
+
 
 def keyword_analyzer() -> None:
     """Page: rate keywords or titles by how crowded their search results are."""
@@ -209,37 +211,7 @@ def keyword_analyzer() -> None:
     if not manager.is_running:
         if st.button("Start Analysis", width="stretch"):
             if not keywords_to_process:
-                timestamp = int(time.time() * 1000)
-                st.markdown(
-                    f"""
-                    <style>
-                        @keyframes fadeOut{timestamp} {{
-                            0% {{ opacity: 1; }}
-                            90% {{ opacity: 1; }}
-                            100% {{ opacity: 0; display: none; }}
-                        }}
-                        .custom-toast-{timestamp} {{
-                            position: fixed;
-                            top: 4rem;
-                            right: 1rem;
-                            background-color: #391717;
-                            color: #ff8c8c;
-                            padding: 1rem 1.5rem;
-                            border: none;
-                            margin: 5px;
-                            border-radius: 8px;
-                            z-index: 999999;
-                            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                            font-family: "Source Sans Pro", sans-serif;
-                            animation: fadeOut{timestamp} 5s ease-in-out forwards;
-                        }}
-                    </style>
-                    <div class="custom-toast-{timestamp}">
-                        No keywords provided. Please enter text or upload a file.
-                    </div>
-                """,
-                    unsafe_allow_html=True,
-                )
+                show_toast("No keywords provided. Please enter text or upload a file.", error=True)
             else:
                 manager.start_keyword_analysis(
                     keywords=keywords_to_process,
