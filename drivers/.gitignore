@@ -1,0 +1,6 @@
+# Add geckodriver executable here
+# See README.md for installation instructions
+*.exe
+geckodriver
+!.gitignore
+!README.md
