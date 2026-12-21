@@ -2,6 +2,7 @@
 
 ## Requirements
 
+- Windows
 - Python 3.10 or newer
 - [uv](https://docs.astral.sh/uv/)
 - Firefox, or Brave with a matching chromedriver
@@ -53,4 +54,4 @@ The tests cover the text parsers and the tag rules. They do not start a browser.
 
 ## Platform
 
-Developed and tested on Windows. The default browser and driver paths are Windows paths. On Linux and macOS, set the paths in Settings or leave them empty so Selenium Manager finds a driver.
+Windows only. The browser and driver paths, and the default `geckodriver.exe` name, assume Windows. Other systems are not supported or tested.

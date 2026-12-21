@@ -4,7 +4,7 @@ A Streamlit app for YouTube research. It drives a real browser with Selenium to 
 
 ## Run it
 
-You need Python 3.10 or newer, [uv](https://docs.astral.sh/uv/), and Firefox (or Brave).
+Windows only. You need Python 3.10 or newer, [uv](https://docs.astral.sh/uv/), and Firefox (or Brave).
 
 ```
 uv sync
