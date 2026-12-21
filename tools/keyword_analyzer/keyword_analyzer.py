@@ -30,6 +30,35 @@ SIGNIN_XPATH = (
 )
 
 
+def within_limits(
+    *,
+    similarity: int,
+    views: int,
+    subs: int,
+    age_date: datetime.date | None,
+    duration_seconds: int,
+    similarity_threshold: int,
+    min_views: int,
+    max_subs: int,
+    max_age_days: int,
+    max_duration_seconds: int,
+) -> bool:
+    """Return True if a video passes every limit. A limit of 0 is off.
+
+    A video with an unreadable age (``age_date`` None) or subscriber count (0)
+    is not rejected by that limit.
+    """
+    if similarity_threshold > 0 and similarity < similarity_threshold:
+        return False
+    if min_views > 0 and views < min_views:
+        return False
+    if max_subs > 0 and subs > max_subs:
+        return False
+    if max_age_days > 0 and age_date and (datetime.date.today() - age_date).days > max_age_days:
+        return False
+    return not (max_duration_seconds > 0 and duration_seconds > max_duration_seconds)
+
+
 class KeywordAnalyzer(BrowserScraper):
     def open_youtube(self) -> None:
         """Open YouTube, accept the cookie banner and click Sign in if configured.
@@ -75,7 +104,8 @@ class KeywordAnalyzer(BrowserScraper):
         ``input_keyword`` is the keyword form of the user's title. A video matches
         when its keyword shares enough words with it (``similarity_threshold`` in
         percent) and passes the view, age and duration limits. A limit of 0 is off.
-        ``max_subs`` is accepted but not applied.
+        ``max_subs`` is the largest channel allowed. A channel whose subscriber
+        count could not be read is kept.
 
         Returns ``{"matches": [...], "fallback": {...} | None}``. ``fallback`` is
         the video with the highest similarity, whether or not it matched.
@@ -177,25 +207,18 @@ class KeywordAnalyzer(BrowserScraper):
                         best_fallback_similarity = sim_percent
                         best_fallback = video_data.copy()
 
-                    passes_filters = True
-
-                    if similarity_threshold > 0 and sim_percent < similarity_threshold:
-                        passes_filters = False
-
-                    if passes_filters and min_views > 0 and views < min_views:
-                        passes_filters = False
-
-                    if passes_filters and max_age_days > 0 and video_age_date:
-                        age_days = (datetime.date.today() - video_age_date).days
-                        if age_days > max_age_days:
-                            passes_filters = False
-
-                    if (
-                        passes_filters
-                        and max_duration_seconds > 0
-                        and dur_seconds > max_duration_seconds
-                    ):
-                        passes_filters = False
+                    passes_filters = within_limits(
+                        similarity=sim_percent,
+                        views=views,
+                        subs=channel_subs,
+                        age_date=video_age_date,
+                        duration_seconds=dur_seconds,
+                        similarity_threshold=similarity_threshold,
+                        min_views=min_views,
+                        max_subs=max_subs,
+                        max_age_days=max_age_days,
+                        max_duration_seconds=max_duration_seconds,
+                    )
 
                     if passes_filters:
                         collected_data.append(video_data)

@@ -1,6 +1,6 @@
 from typing import Any
 
-from tools.keyword_analyzer.keyword_analyzer import KeywordAnalyzer
+from tools.keyword_analyzer.keyword_analyzer import KeywordAnalyzer, within_limits
 
 
 def _row(title: str, matches: int) -> list:
@@ -30,3 +30,25 @@ def test_high_demand_needs_every_match_over_1000_views() -> None:
 
 def test_rejected_title_is_tagged() -> None:
     assert _tags([_row("a", 1)], rejected_titles={"a"}) == ["Rejected, High Priority - 1 Match"]
+
+
+def test_within_limits() -> None:
+    base: dict[str, Any] = dict(
+        similarity=80,
+        views=500,
+        subs=1000,
+        age_date=None,
+        duration_seconds=600,
+        similarity_threshold=0,
+        min_views=0,
+        max_subs=0,
+        max_age_days=0,
+        max_duration_seconds=0,
+    )
+    assert within_limits(**base)
+    assert within_limits(**{**base, "max_subs": 1000})
+    assert not within_limits(**{**base, "max_subs": 999})
+    assert within_limits(**{**base, "subs": 0, "max_subs": 10})
+    assert not within_limits(**{**base, "min_views": 501})
+    assert not within_limits(**{**base, "similarity_threshold": 81})
+    assert not within_limits(**{**base, "max_duration_seconds": 599})

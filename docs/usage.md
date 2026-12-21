@@ -14,7 +14,7 @@ Enter a channel handle (`mkbhd`) or URL. The tool checks that the channel exists
 
 Paste keywords or titles, or upload a `.csv` or `.xlsx` file with a `keyword` column. Each input is turned into a keyword and searched on YouTube. The top results are compared with it by shared words. Each input produces one row: the most viewed matching video, or the closest result if nothing matched.
 
-The advanced settings set how many results to inspect, the minimum views, the minimum word similarity, the age limit and the duration limit. A value of 0 turns a limit off. The "Max Channel Subs" setting is accepted but not applied yet.
+The advanced settings set how many results to inspect, the minimum views, the minimum word similarity, the age limit and the duration limit. A value of 0 turns a limit off. "Max Channel Subs" skips videos from larger channels. A channel whose subscriber count could not be read is kept.
 
 ### Tags
 
